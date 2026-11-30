@@ -1,0 +1,799 @@
+<!doctype html>
+<!--
+  Apex Lab Garage — site institucional (vitrine)
+  Versão: v2.11 (30/11/2026)
+  Histórico:
+    v2.11 (30/11/2026) - Nova seção "Portfólio · Projetos sob medida" com 9 projetos impressos em 3D
+                         (foto principal + miniaturas clicáveis, texto curto e processo), chamada
+                         "Enviar minha peça" no WhatsApp e link no menu. Textos a revisar.
+    v2.10 (30/11/2026) - Processos: botões "Peça / Máquina" na imagem central para ver a máquina em
+                         tamanho grande (fotos tratadas); Impressão 3D mostra as três impressoras
+                         lado a lado; Solda a laser mostra a foto da máquina; miniaturas saíram do card.
+    v2.9 (30/11/2026) - Loja marcada como "em breve": título da seção, faixa de destaque com botão
+                        "Quero ser avisado", selo "Em breve na loja" nos produtos, botão "Encomendar"
+                        pelo WhatsApp no lugar de "Comprar"; menu mostra "Loja em breve".
+    v2.8 (30/11/2026) - Processos: Torno CNC com peça redonda (rosca); bloco usinado passou para
+                        Fresamento; fundo das imagens clareado para branco puro (sem "caixa" cinza).
+    v2.7 (30/11/2026) - Novas imagens principais das três frentes: quadro de circuito (Decorativos),
+                        prateleira aerofólio (Funcionais) e cockpit de simulador (Simuladores).
+    v2.6 (27/11/2026) - Seção Processos movida para antes de "O que fabricamos"; fundo branco puro,
+                        imagens sem moldura/borda (mescla com o branco), card mais limpo com faixa
+                        laranja e número do processo, abas maiores, transição suave entre processos.
+    v2.5 (27/11/2026) - Seção "Parque fabril" substituída pelo seletor interativo "Processos"
+                        (impressão 3D, corte a laser, solda a laser, torno CNC, fresamento,
+                        torneamento, router CNC): imagem limpa da peça, materiais, fotos das
+                        nossas máquinas e botão de orçamento por processo no WhatsApp.
+    v2.4 (27/11/2026) - Nova imagem de fundo no topo (oficina com escaneamento 3D de carro).
+    v2.3 (27/11/2026) - Topo com imagem de oficina em tela cheia (ilustrativa) e degradê escuro
+                        sob o texto; foto da placa na impressora movida para "Já fabricamos"
+                        (substitui o recorte de baixa resolução dos circuitos na parede).
+    v2.2 (27/11/2026) - Fotos reais de produtos: hero (placa na impressora), impressão 3D no parque
+                        fabril, pilares Decorativos e Funcionais (prateleira aerofólio), galeria
+                        "Já fabricamos" com 6 fotos e catálogo com 4 produtos fotografados.
+                        Textos sem nomes de marcas de terceiros.
+    v2.1 (27/11/2026) - Seção "Nossa estrutura" virou "Parque fabril" com fotos reais tratadas
+                        (laser de fibra, solda a laser, torno CNC, fresadora, torno convencional,
+                        router CNC); impressão 3D segue provisória. Galeria "Já fabricamos" recebe
+                        foto dos traçados de circuitos. Imagens na pasta img/.
+    v1.0 (16/09/2026) - Site vitrine com foco no catálogo (Apex Lab Garage, prefixo ALG-).
+    v2.0 (27/11/2026) - Reestruturado: sob demanda em destaque ("Você imagina, a gente fabrica"),
+                        seção Como funciona (5 passos), O que fabricamos (3 pilares), Nossa estrutura,
+                        Já fabricamos, Pronta-entrega com botões "Comprar" (ML/Shopee) e "Sou lojista",
+                        botão fixo de WhatsApp (41) 99541-4017, fotos provisórias com legenda
+                        "Trocar por" indicando banco de imagem ou foto real.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Lab Garage · Fábrica sob demanda para automobilismo</title>
+<meta name="description" content="Você imagina, a gente fabrica. Peças sob medida para automobilismo, simuladores e garagens: impressão 3D, corte a laser, usinagem e solda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEEDE7;--surface:#FAF9F5;--surface-2:#E2E0D8;--text:#1B1A17;--muted:#5F5D56;
+  --accent:#D9660B;--accent-dark:#A94E06;--accent-ink:#fff;--line:#CFCCC1;--line-strong:#B4B0A3;
+  --metal:#676A6F;--ink:#17181B;--ink-text:#EDEAE2;--ink-muted:#A7A49B;--ink-accent:#F0842A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(18px,4vw,48px)}
+h1,h2,h3{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--metal);margin:0 0 12px}
+.accent{color:var(--accent)}
+section{padding-block:clamp(56px,8vw,96px)}
+.section-head{max-width:720px;margin-bottom:40px}
+.section-head h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.section-head p{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:background .15s,color .15s,border-color .15s;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{border-color:currentColor}
+.btn-ghost:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.btn-sm{min-height:44px;padding:10px 14px;font-size:.85rem}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header.site{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.brand-mark{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:.01em}
+.brand-mark span{color:var(--accent)}
+.brand-sub{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.16em;color:var(--metal);margin-top:4px}
+nav.links{display:flex;gap:18px;font-weight:600;font-size:.88rem;white-space:nowrap}
+nav.links a{text-decoration:none;padding:10px 0}
+nav.links a:hover{color:var(--accent-dark)}
+@media (max-width:1180px){nav.links{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--ink-text);padding-block:clamp(72px,11vw,140px);min-height:min(88vh,760px);display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(23,24,27,.94) 0%,rgba(23,24,27,.82) 38%,rgba(23,24,27,.35) 68%,rgba(23,24,27,.1) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%}
+.hero-inner>div{max-width:640px}
+@media (max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(23,24,27,.7) 0%,rgba(23,24,27,.9) 100%)}}
+.hero .eyebrow{color:var(--ink-muted)}
+.hero h1{font-size:clamp(3.2rem,9vw,6.4rem);line-height:.88}
+.hero h1 .accent{color:var(--ink-accent)}
+.hero-lede{font-size:1.15rem;color:#CFCBC1;max-width:560px;margin:22px 0 30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{color:var(--ink-text)}
+.hero .btn-ghost:hover{background:var(--ink-text);color:var(--ink)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.08em}
+.hero-tags span{border:1px solid #45464C;padding:6px 10px;color:var(--ink-muted)}
+.curb{height:10px;background:repeating-linear-gradient(90deg,var(--accent) 0 44px,var(--ink) 44px 88px)}
+
+/* fotos provisórias */
+.ph{margin:0}
+.ph-box{position:relative;aspect-ratio:var(--ar,4/3);background:repeating-linear-gradient(135deg,#D8D6CD 0 14px,#E2E0D8 14px 28px);border:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--metal);font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.hero .ph-box{background:repeating-linear-gradient(135deg,#222327 0 14px,#2A2B30 14px 28px);border-color:#45464C;color:var(--ink-muted)}
+.ph figcaption{font-size:.78rem;line-height:1.45;color:var(--muted);margin-top:8px;padding-left:10px;border-left:3px solid var(--accent)}
+.hero .ph figcaption{color:var(--ink-muted)}
+.hero .ph figcaption b{background:var(--ink-text);color:var(--ink)}
+.ph figcaption b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-right:6px;padding:1px 6px;background:var(--text);color:var(--bg)}
+.ph figcaption b.real{background:var(--accent);color:#fff}
+
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--text);padding:22px 18px}
+.steps li:first-child{border-top-color:var(--accent)}
+.steps .n{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--metal)}
+.steps h3{font-size:1.7rem;margin:8px 0 8px}
+.steps p{margin:0;color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.after-steps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding:20px 22px;background:var(--surface-2)}
+.after-steps p{margin:0;font-weight:600}
+
+/* pilares */
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pillar{background:var(--surface);border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:16px}
+.pillar h3{font-size:2.1rem}
+.pillar ul{margin:0;padding-left:18px;color:var(--muted)}
+.pillar ul li{margin-bottom:4px}
+@media (max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* estrutura */
+.structure{background:var(--surface)}
+.struct-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.struct-item h3{font-size:1.5rem;margin:14px 0 6px}
+.struct-item.wide{grid-column:span 2}
+.shot{width:100%;aspect-ratio:var(--ar,4/5);object-fit:cover;background:var(--surface-2)}
+.struct-item p{margin:0;color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.struct-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.struct-grid{grid-template-columns:1fr}.struct-item.wide{grid-column:auto}}
+
+/* já fabricamos */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.gallery{grid-template-columns:1fr}}
+
+/* pronta-entrega */
+.catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column}
+.card .ph{padding:12px 12px 0}
+.card-body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-tag{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;color:var(--metal);text-transform:uppercase}
+.card h3{font-size:1.45rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.card-actions .btn{width:100%}
+.pending-link{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--accent-dark);margin:0}
+@media (max-width:1000px){.catalog{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.catalog{grid-template-columns:1fr}}
+
+/* cta sob demanda */
+.cta{background:var(--ink);color:var(--ink-text)}
+.cta-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.cta h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.cta h2 span{color:var(--ink-accent)}
+.cta p{color:#CFCBC1;font-size:1.05rem;margin:16px 0 0;max-width:560px}
+.cta-box{background:#1E1F23;border:1px solid #34353A;padding:24px;display:flex;flex-direction:column;gap:12px}
+.cta-box .mono{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--ink-muted)}
+@media (max-width:900px){.cta-inner{grid-template-columns:1fr}}
+
+/* showroom + contato */
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.contact-card{background:var(--surface);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.contact-card h3{font-size:2rem}
+.contact-card p{margin:0;color:var(--muted)}
+@media (max-width:800px){.contact-grid{grid-template-columns:1fr}}
+
+
+/* processos (seletor) */
+.processos{background:#fff}
+.proc-wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.proc-tabs{display:flex;flex-direction:column;position:sticky;top:96px}
+.proc-tab{all:unset;cursor:pointer;padding:13px 0 13px 18px;font-weight:600;font-size:1.02rem;color:var(--muted);border-left:3px solid var(--surface-2);transition:color .15s,border-color .15s}
+.proc-tab:hover{color:var(--text);border-left-color:var(--line-strong)}
+.proc-tab[aria-selected="true"]{color:var(--text);font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.65rem;line-height:1;text-transform:uppercase;border-left-color:var(--accent)}
+.proc-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.proc-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:40px;align-items:center;animation:procIn .35s ease}
+.proc-panel[hidden]{display:none}
+@keyframes procIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.proc-media{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:560px}
+.proc-media img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.proc-card{background:#F5F5F2;border-top:3px solid var(--accent);padding:30px 28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.proc-num{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;color:var(--metal)}
+.proc-card h3{font-size:2.4rem}
+.proc-card p{margin:0;color:var(--muted)}
+.proc-label{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--metal);margin-top:6px}
+.proc-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.proc-chips li{background:#fff;padding:6px 11px;font-size:.85rem;font-weight:600}
+.proc-machines{display:flex;flex-direction:column;gap:8px;width:100%}
+.proc-thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.proc-thumbs img{width:84px;height:72px;object-fit:cover}
+.proc-thumbs img[src*="proc/"]{object-fit:contain;mix-blend-mode:multiply;background:transparent}
+.proc-card .btn{margin-top:10px}
+@media (max-width:980px){.proc-wrap{grid-template-columns:1fr;gap:20px}.proc-tabs{position:static;flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.proc-tab{white-space:nowrap;padding:12px 14px;border-left:0;border-bottom:3px solid var(--surface-2)}.proc-tab:hover{border-left:0}.proc-tab[aria-selected="true"]{font-size:1.25rem;border-bottom-color:var(--accent)}.proc-panel{grid-template-columns:1fr;gap:16px}.proc-media{max-height:360px}}
+@media (prefers-reduced-motion:reduce){.proc-panel{animation:none}}
+
+/* loja em breve */
+.soon-banner{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;background:var(--ink);color:var(--ink-text);padding:20px 24px;margin-bottom:28px;border-left:6px solid var(--accent)}
+.soon-banner p{margin:0;flex:1 1 320px}
+.soon-chip{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 10px}
+.card-media{position:relative}
+.soon-badge{position:absolute;top:10px;left:10px;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 8px}
+
+
+/* alternar peca / maquina */
+.proc-media{position:relative;flex-direction:column;aspect-ratio:4/5;max-height:600px}
+.proc-media .view{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.proc-media .view[hidden]{display:none}
+.proc-media .view-peca img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.proc-media .view.foto img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.proc-media .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.proc-media .trio figure{margin:0;text-align:center}
+.proc-media .trio img{width:100%;max-height:300px;object-fit:contain;mix-blend-mode:multiply}
+.proc-media .trio figcaption{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--metal);margin-top:8px}
+.view-switch{position:absolute;top:0;left:0;z-index:2;display:flex;background:var(--ink);padding:3px}
+.vs-btn{all:unset;cursor:pointer;padding:9px 16px;font-weight:700;font-size:.85rem;color:#CFCBC1;min-height:24px}
+.vs-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.vs-btn:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+
+
+/* portfolio */
+.portfolio{background:var(--surface)}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.pf-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.pf-media{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2)}
+.pf-main{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
+.pf-thumbs{display:flex;gap:6px;padding:8px 8px 0}
+.pf-thumb{all:unset;cursor:pointer;width:56px;height:44px;outline:2px solid transparent;outline-offset:-2px;opacity:.6}
+.pf-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-thumb[aria-pressed="true"]{outline-color:var(--accent);opacity:1}
+.pf-thumb:focus-visible{outline-color:var(--text)}
+.pf-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pf-num{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.14em;color:var(--metal)}
+.pf-body h3{font-size:1.5rem}
+.pf-body p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.pf-proc{align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:#fff;padding:5px 8px;margin-top:4px}
+@media (max-width:980px){.pf-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.pf-grid{grid-template-columns:1fr}}
+
+footer.site{border-top:1px solid var(--line);padding-block:28px}
+.footer-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--metal)}
+
+/* whatsapp fixo */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+@media (max-width:520px){.wa-float span{display:none}.wa-float{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="Apex Lab Garage, início">
+      <span class="brand-mark">APEX LAB<span>·</span>GARAGE</span>
+      <span class="brand-sub">FÁBRICA SOB DEMANDA · AUTOMOBILISMO</span>
+    </a>
+    <nav class="links" aria-label="Seções">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#fabricamos">O que fabricamos</a>
+      <a href="#processos">Processos</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#pronta-entrega">Loja <small style="color:var(--accent);font-weight:800">em breve</small></a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20para%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Peça seu projeto</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO: sob demanda em primeiro lugar -->
+  <section class="hero">
+    <img class="hero-bg" src="img/hero-oficina.jpg" alt="" aria-hidden="true">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Fábrica sob demanda · automobilismo, simuladores e garagens</p>
+        <h1>Você imagina,<br><span class="accent">a gente fabrica.</span></h1>
+        <p class="hero-lede">Traga a sua ideia. A gente projeta e fabrica a peça que a sua garagem, o seu simulador ou a sua coleção pede, com impressão 3D, corte a laser, usinagem e solda na mesma fábrica.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20para%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Peça seu projeto no WhatsApp</a>
+          <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+        </div>
+        <div class="hero-tags" aria-label="Processos">
+          <span>IMPRESSÃO 3D MULTICOR</span><span>CORTE A LASER</span><span>USINAGEM</span><span>SOLDA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="curb" role="presentation"></div>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Da ideia à <span class="accent">sua garagem</span> em 5 passos</h2>
+        <p>Pedir uma peça sob medida é simples. Você conta o que quer, a gente cuida do resto.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="n">01</span><h3>Ideia</h3><p>Mande pelo WhatsApp uma descrição, uma foto, um desenho ou um arquivo 3D (OBJ, 3MF ou STL).</p></li>
+        <li><span class="n">02</span><h3>Orçamento</h3><p>Avaliamos material, processo e prazo e enviamos o orçamento.</p></li>
+        <li><span class="n">03</span><h3>Projeto</h3><p>Projetamos a peça pensando na fabricação, para sair bonita e resistente.</p></li>
+        <li><span class="n">04</span><h3>Fabricação</h3><p>Produzimos na nossa própria fábrica, com acabamento de peça industrial.</p></li>
+        <li><span class="n">05</span><h3>Entrega</h3><p>Embalada com cuidado e enviada até você.</p></li>
+      </ol>
+      <div class="after-steps">
+        <p>Não achou o que procura? A gente fabrica.</p>
+        <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20para%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Enviar minha ideia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSOS -->
+  <section id="processos" class="processos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Processos</p>
+        <h2>Como fabricamos as <span class="accent">suas peças</span></h2>
+        <p>Somos fabricantes, não revendedores. A Apex Lab Garage nasce dentro da Soyuz Engenharia: o mesmo parque fabril e o mesmo olhar técnico, agora a serviço do automobilismo. Escolha um processo.</p>
+      </div>
+      <div class="proc-wrap">
+        <div class="proc-tabs" role="tablist" aria-label="Processos de fabricação">
+<button class="proc-tab" role="tab" id="tab-impressao-3d" aria-controls="painel-impressao-3d" aria-selected="true">Impressão 3D</button>
+<button class="proc-tab" role="tab" id="tab-corte-laser" aria-controls="painel-corte-laser" aria-selected="false" tabindex="-1">Corte a laser</button>
+<button class="proc-tab" role="tab" id="tab-solda-laser" aria-controls="painel-solda-laser" aria-selected="false" tabindex="-1">Solda a laser</button>
+<button class="proc-tab" role="tab" id="tab-torno-cnc" aria-controls="painel-torno-cnc" aria-selected="false" tabindex="-1">Torno CNC</button>
+<button class="proc-tab" role="tab" id="tab-fresamento" aria-controls="painel-fresamento" aria-selected="false" tabindex="-1">Fresamento</button>
+<button class="proc-tab" role="tab" id="tab-torneamento" aria-controls="painel-torneamento" aria-selected="false" tabindex="-1">Torneamento</button>
+<button class="proc-tab" role="tab" id="tab-router" aria-controls="painel-router" aria-selected="false" tabindex="-1">Router CNC</button>
+        </div>
+        <div class="proc-panel" role="tabpanel" id="painel-impressao-3d" aria-labelledby="tab-impressao-3d">
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquinas</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/impressao-3d.webp" alt="Peças técnicas em fibra de carbono impressas em 3D" loading="lazy"></div>
+            <div class="view view-maquina trio" hidden>
+              <figure><img src="img/proc/k1max.webp" alt="Impressora 3D fechada de alta velocidade" loading="lazy"><figcaption>Alta velocidade</figcaption></figure>
+              <figure><img src="img/proc/hi-combo.webp" alt="Impressora 3D multicor com 4 cores" loading="lazy"><figcaption>Multicor · 4 cores</figcaption></figure>
+              <figure><img src="img/proc/resina.webp" alt="Impressora 3D de resina" loading="lazy"><figcaption>Resina</figcaption></figure>
+            </div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 01 / 07</span>
+            <h3>Impressão 3D</h3>
+            <p>Peças técnicas, multicor e de alta resistência, do protótipo à série. De itens decorativos a peças funcionais para o carro e o simulador.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>PLA</li><li>PETG</li><li>ABS</li><li>ASA</li><li>TPU</li><li>Nylon</li><li>Fibra de carbono</li><li>Resina</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20impress%C3%A3o%203d%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-corte-laser" aria-labelledby="tab-corte-laser" hidden>
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquina</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/corte-laser.webp" alt="Suporte em chapa de aço cortado a laser e dobrado" loading="lazy"></div>
+            <div class="view view-maquina foto" hidden><img src="img/maq/corte-laser.jpg" alt="Nossa máquina de corte a laser de fibra" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 02 / 07</span>
+            <h3>Corte a laser</h3>
+            <p>Chapas e tubos cortados com precisão por laser de fibra, para suportes, placas personalizadas e estruturas.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Aço</li><li>Inox</li><li>Alumínio</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20corte%20a%20laser%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-solda-laser" aria-labelledby="tab-solda-laser" hidden>
+          <div class="proc-media">
+            <div class="view view-maquina foto"><img src="img/maq/solda-laser.jpg" alt="Nossa máquina de solda a laser" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 03 / 07</span>
+            <h3>Solda a laser</h3>
+            <p>Cordão limpo, resistente e com pouca deformação, para unir estruturas metálicas como as de suportes e cockpits.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Aço carbono</li><li>Inox</li><li>Alumínio</li></ul>
+            
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20solda%20a%20laser%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-torno-cnc" aria-labelledby="tab-torno-cnc" hidden>
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquina</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/torno-cnc.webp" alt="Peça redonda de aço torneada no CNC, com rosca" loading="lazy"></div>
+            <div class="view view-maquina foto" hidden><img src="img/maq/torno-cnc.jpg" alt="Nosso torno CNC" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 04 / 07</span>
+            <h3>Torno CNC</h3>
+            <p>Peças redondas, como eixos, buchas e roscas, usinadas com repetibilidade para componentes metálicos e séries.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Nylon</li><li>Aço</li><li>Inox</li><li>Alumínio</li><li>Latão</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20torno%20cnc%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-fresamento" aria-labelledby="tab-fresamento" hidden>
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquina</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/fresamento.webp" alt="Bloco de alumínio fresado com furações e roscas" loading="lazy"></div>
+            <div class="view view-maquina foto" hidden><img src="img/maq/fresamento.jpg" alt="Nossa fresadora com operador" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 05 / 07</span>
+            <h3>Fresamento</h3>
+            <p>Peças com faces planas, cavidades, furações e roscas, além de moldes sob medida, com formas complexas e bom acabamento.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Nylon</li><li>Aço</li><li>Inox</li><li>Alumínio</li><li>Latão</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20fresamento%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-torneamento" aria-labelledby="tab-torneamento" hidden>
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquina</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/torneamento.webp" alt="Peça cilíndrica de aço torneada" loading="lazy"></div>
+            <div class="view view-maquina foto" hidden><img src="img/maq/torneamento.jpg" alt="Nosso torno convencional" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 06 / 07</span>
+            <h3>Torneamento</h3>
+            <p>Peças cilíndricas, buchas e eixos, de peças únicas a pequenos lotes.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Nylon</li><li>Aço</li><li>Inox</li><li>Alumínio</li><li>Latão</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20torneamento%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+<div class="proc-panel" role="tabpanel" id="painel-router" aria-labelledby="tab-router" hidden>
+          <div class="proc-media">
+            <div class="view-switch" role="group" aria-label="Alternar visualização">
+              <button type="button" class="vs-btn" data-view="peca" aria-pressed="true">Peça</button>
+              <button type="button" class="vs-btn" data-view="maquina" aria-pressed="false">Máquina</button>
+            </div>
+            <div class="view view-peca"><img src="img/proc/router.webp" alt="Molde em MDF usinado na router CNC" loading="lazy"></div>
+            <div class="view view-maquina foto" hidden><img src="img/maq/router.jpg" alt="Nossa router CNC" loading="lazy"></div>
+          </div>
+          <div class="proc-card">
+            <span class="proc-num">PROCESSO 07 / 07</span>
+            <h3>Router CNC</h3>
+            <p>Corte, gravação e usinagem de placas, painéis e moldes.</p>
+            <span class="proc-label">Materiais</span>
+            <ul class="proc-chips"><li>Madeira</li><li>Plásticos</li><li>Polímeros</li><li>Alumínio</li></ul>
+            <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20pe%C3%A7a%20com%20router%20cnc%20na%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Pedir orçamento</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE FABRICAMOS -->
+  <section id="fabricamos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">O que fabricamos</p>
+        <h2>Três frentes, <span class="accent">um só tema</span>: automobilismo</h2>
+        <p>Soluções de ambientação automotiva para quem vive corrida, sob medida ou a partir do nosso catálogo.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <img class="shot" src="img/pilar-decorativos.jpg" alt="Quadro com traçado de circuito em relevo vermelho sobre bancada" style="--ar:4/3" loading="lazy">
+          <h3>Decorativos</h3>
+          <ul><li>Quadros de circuitos em relevo</li><li>Relógios com tema de pista</li><li>Placas personalizadas em 3D ou metal</li></ul>
+        </article>
+        <article class="pillar">
+          <img class="shot" src="img/pilar-funcionais.jpg" alt="Prateleira em formato de aerofólio fixada na parede da garagem" style="--ar:4/3" loading="lazy">
+          <h3>Funcionais</h3>
+          <ul><li>Prateleiras aerofólio personalizadas</li><li>Porta-canetas e organizadores</li><li>Suportes, porta-chaves e chaveiros</li></ul>
+        </article>
+        <article class="pillar">
+          <img class="shot" src="img/pilar-simuladores.jpg" alt="Cockpit de simulador de corrida com banco, volante, pedais e monitor" style="--ar:4/3" loading="lazy">
+          <h3>Simuladores</h3>
+          <ul><li>Button box e suportes de volante</li><li>Manoplas e acessórios</li><li>Em breve: cockpits em impressão 3D + metal</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Portfólio</p>
+        <h2>Projetos <span class="accent">sob medida</span></h2>
+        <p>Peças que não se acham para comprar, reproduções de originais quebradas e personalizações. Cada uma nasceu de um pedido como o seu.</p>
+      </div>
+      <div class="pf-grid">
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/01-manopla-cambio.jpg" alt="Manopla de câmbio instalada no carro" loading="lazy"></div>
+          
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 01</span>
+            <h3>Manopla de câmbio V2</h3>
+            <p>Manopla impressa em 3D, com rosca M10x1,5, compatível com diversos modelos japoneses. Acabamento escuro com ranhuras de pegada e topo personalizado.</p>
+            <span class="pf-proc">Impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/02-clipe-retrovisor-a.jpg" alt="Clipe impresso ao lado do suporte do retrovisor e do modelo 3D" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/02-clipe-retrovisor-a.jpg" data-alt="Clipe impresso ao lado do suporte do retrovisor e do modelo 3D" aria-label="Ver foto 1 de 2"><img src="img/port/02-clipe-retrovisor-a.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/02-clipe-retrovisor-b.jpg" data-alt="Clipes originais transparentes ao lado dos impressos" aria-label="Ver foto 2 de 2"><img src="img/port/02-clipe-retrovisor-b.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 02</span>
+            <h3>Clipe de fixação do retrovisor interno</h3>
+            <p>Reposição de um clipe plástico original que quebrou. Modelamos a peça a partir da original e imprimimos uma versão mais resistente, com encaixe exato.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/03-duto-aquecedor-classico.jpg" alt="Duto original deteriorado ao lado da peça nova impressa" loading="lazy"></div>
+          
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 03</span>
+            <h3>Duto do aquecedor de clássico alemão</h3>
+            <p>Peça de um carro antigo, sem reposição no mercado. A original estava deteriorada; reproduzimos a geometria e imprimimos uma nova, pronta para instalar.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/04-suporte-carregador-ev-b.jpg" alt="Suporte instalado na parede segurando o conector" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/04-suporte-carregador-ev-b.jpg" data-alt="Suporte instalado na parede segurando o conector" aria-label="Ver foto 1 de 2"><img src="img/port/04-suporte-carregador-ev-b.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/04-suporte-carregador-ev-a.jpg" data-alt="Suporte impresso fixado em painel" aria-label="Ver foto 2 de 2"><img src="img/port/04-suporte-carregador-ev-a.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 04</span>
+            <h3>Suporte para conector de carregador de carro elétrico</h3>
+            <p>Suporte de parede para o conector Tipo 2. Mantém o cabo organizado e protege o conector de quedas e sujeira.</p>
+            <span class="pf-proc">Impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/05-tampa-farol-impressa.jpg" alt="Tampa do farol impressa" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/05-tampa-farol-impressa.jpg" data-alt="Tampa do farol impressa" aria-label="Ver foto 1 de 3"><img src="img/port/05-tampa-farol-impressa.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/05-tampa-farol-original.jpg" data-alt="Tampa original" aria-label="Ver foto 2 de 3"><img src="img/port/05-tampa-farol-original.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/05-tampa-farol-instalada.jpg" data-alt="Tampa impressa instalada no farol" aria-label="Ver foto 3 de 3"><img src="img/port/05-tampa-farol-instalada.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 05</span>
+            <h3>Tampa traseira do farol de hatch francês</h3>
+            <p>Reposição da tampa de acesso à lâmpada do farol, que costuma se perder ou quebrar. Reproduzimos o encaixe da original e a peça impressa já foi instalada no carro.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/06-saida-ar-pronta.jpg" alt="Par de saídas de ar prontas" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/06-saida-ar-pronta.jpg" data-alt="Par de saídas de ar prontas" aria-label="Ver foto 1 de 2"><img src="img/port/06-saida-ar-pronta.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/06-saida-ar-impressora.jpg" data-alt="Saída de ar na mesa da impressora com suportes" aria-label="Ver foto 2 de 2"><img src="img/port/06-saida-ar-impressora.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 06</span>
+            <h3>Saída de ar central de hatch esportivo</h3>
+            <p>Reprodução da saída de ar do painel, com aletas e regulagem funcionando. Peça difícil de achar original, feita sob medida para o encaixe do carro.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/07-moldura-saida-ar-instalada.jpg" alt="Moldura montada no painel" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/07-moldura-saida-ar-instalada.jpg" data-alt="Moldura montada no painel" aria-label="Ver foto 1 de 2"><img src="img/port/07-moldura-saida-ar-instalada.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/07-moldura-saida-ar-peca.jpg" data-alt="Moldura impressa solta" aria-label="Ver foto 2 de 2"><img src="img/port/07-moldura-saida-ar-peca.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 07</span>
+            <h3>Saída de ar do motorista de esportivo japonês</h3>
+            <p>Moldura da saída de ar lateral do painel, reproduzida com os clipes de fixação originais. Encaixe perfeito no acabamento do carro.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/08-grade-parachoque-carro.jpg" alt="Para-choque do carro ao lado das grades impressas" loading="lazy"></div>
+          <div class="pf-thumbs"><button type="button" class="pf-thumb" aria-pressed="true" data-src="img/port/08-grade-parachoque-carro.jpg" data-alt="Para-choque do carro ao lado das grades impressas" aria-label="Ver foto 1 de 2"><img src="img/port/08-grade-parachoque-carro.jpg" alt="" loading="lazy"></button><button type="button" class="pf-thumb" aria-pressed="false" data-src="img/port/08-grade-parachoque-impressora.jpg" data-alt="Grades em preto e laranja na impressora" aria-label="Ver foto 2 de 2"><img src="img/port/08-grade-parachoque-impressora.jpg" alt="" loading="lazy"></button></div>
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 08</span>
+            <h3>Grades do para-choque dianteiro de sedã japonês</h3>
+            <p>Grades laterais do para-choque, feitas sob medida para substituir as originais danificadas. Produzidas em mais de uma cor para o cliente escolher o acabamento.</p>
+            <span class="pf-proc">Modelagem 3D + impressão 3D</span>
+          </div>
+        </article>
+        <article class="pf-card">
+          <div class="pf-media"><img class="pf-main" src="img/port/09-suporte-farol-auxiliar-van.jpg" alt="Suporte impresso sobre a malha do escaneamento, com o farol auxiliar e as versões de teste" loading="lazy"></div>
+          
+          <div class="pf-body">
+            <span class="pf-num">PROJETO 09</span>
+            <h3>Suporte de farol auxiliar no para-choque de van</h3>
+            <p>Projeto de personalização: escaneamos o para-choque, modelamos um suporte sob medida para farol auxiliar e imprimimos as versões de teste e a final.</p>
+            <span class="pf-proc">Escaneamento 3D + modelagem + impressão 3D</span>
+          </div>
+        </article>
+      </div>
+      <div class="after-steps" style="margin-top:32px">
+        <p>Tem uma peça que ninguém mais fabrica? A gente faz.</p>
+        <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20pe%C3%A7a%20para%20reproduzir%20ou%20criar%20com%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Enviar minha peça</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- JÁ FABRICAMOS -->
+  <section id="ja-fabricamos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Já fabricamos</p>
+        <h2>Peças que <span class="accent">saíram daqui</span></h2>
+        <p>Alguns trabalhos feitos na nossa fábrica.</p>
+      </div>
+      <div class="gallery">
+        <figure class="ph"><img class="shot" src="img/quadro-zandvoort.jpg" alt="Quadro com traçado de circuito em branco" style="--ar:4/3;object-position:50% 50%" loading="lazy"><figcaption>Quadro de circuito com traçado em relevo.</figcaption></figure>
+        <figure class="ph"><img class="shot" src="img/circuito-silverstone.jpg" alt="Traçado de circuito em pé sobre base" style="--ar:4/3;object-position:50% 50%" loading="lazy"><figcaption>Circuito em pé sobre base.</figcaption></figure>
+        <figure class="ph"><img class="shot" src="img/impressora-pneus.jpg" alt="Expositor com miniaturas de pneus de corrida na impressora 3D" style="--ar:4/3;object-position:50% 40%" loading="lazy"><figcaption>Miniaturas de pneus de corrida nas cores dos compostos.</figcaption></figure>
+        <figure class="ph"><img class="shot" src="img/impressora-pincas-laranja.jpg" alt="Capas de pinça de freio laranja recém-impressas" style="--ar:4/3;object-position:50% 55%" loading="lazy"><figcaption>Pinças de freio direto da mesa de impressão.</figcaption></figure>
+        <figure class="ph"><img class="shot" src="img/impressora-pincas-amarelas.jpg" alt="Capas de pinça de freio amarelas recém-impressas" style="--ar:4/3;object-position:50% 50%" loading="lazy"><figcaption>Pinças de freio em amarelo, com relevo em duas cores.</figcaption></figure>
+        <figure class="ph"><img class="shot" src="img/hero-impressao-placa.jpg" alt="Placa de circuito multicor recém-impressa na impressora 3D" style="--ar:4/3;object-position:50% 72%" loading="lazy"><figcaption>Placa de circuito multicor saindo da impressora.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRONTA-ENTREGA -->
+  <section id="pronta-entrega" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Loja Apex</p>
+        <h2>Nossa loja abre <span class="accent">em breve</span></h2>
+        <p>Estamos preparando o catálogo de pronta-entrega no Mercado Livre e na Shopee. Enquanto isso, qualquer peça abaixo pode ser encomendada pelo WhatsApp.</p>
+      </div>
+      <div class="soon-banner">
+        <span class="soon-chip">Em breve</span>
+        <p><b>Loja online da Apex Lab Garage.</b> Quer saber assim que abrir? A gente te avisa.</p>
+        <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20ser%20avisado%20quando%20a%20loja%20da%20Apex%20Lab%20Garage%20abrir." target="_blank" rel="noopener">Quero ser avisado</a>
+      </div>
+      <div class="catalog">
+        <article class="card">
+          <div class="card-media"><span class="soon-badge">Em breve na loja</span><img class="shot" src="img/placa-sao-paulo.jpg" alt="Placa de circuito São Paulo" style="--ar:1/1;object-position:50% 55%" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-tag"><span>ALG-DEC-01</span><span>Decorativo</span></div>
+            <h3>Placa de circuito São Paulo</h3>
+            <p>Traçado de Interlagos em relevo multicor, com nome, ano de inauguração e extensão.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20encomendar%20o%20ALG-DEC-01%20da%20Apex%20Lab%20Garage." target="_blank" rel="noopener">Encomendar</a>
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Sou%20lojista%20e%20quero%20pre%C3%A7o%20de%20atacado%20do%20ALG-DEC-01" target="_blank" rel="noopener">Sou lojista</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><span class="soon-badge">Em breve na loja</span><img class="shot" src="img/monza-setores.jpg" alt="Circuito com setores" style="--ar:1/1;object-position:50% 50%" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-tag"><span>ALG-DEC-02</span><span>Decorativo</span></div>
+            <h3>Circuito com setores</h3>
+            <p>Traçado em pé com os três setores coloridos e as curvas numeradas.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20encomendar%20o%20ALG-DEC-02%20da%20Apex%20Lab%20Garage." target="_blank" rel="noopener">Encomendar</a>
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Sou%20lojista%20e%20quero%20pre%C3%A7o%20de%20atacado%20do%20ALG-DEC-02" target="_blank" rel="noopener">Sou lojista</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><span class="soon-badge">Em breve na loja</span><img class="shot" src="img/expositor-pneus.jpg" alt="Expositor de pneus" style="--ar:1/1;object-position:50% 50%" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-tag"><span>ALG-DEC-03</span><span>Decorativo</span></div>
+            <h3>Expositor de pneus</h3>
+            <p>Cinco miniaturas de pneus de corrida nas cores dos compostos, com base.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20encomendar%20o%20ALG-DEC-03%20da%20Apex%20Lab%20Garage." target="_blank" rel="noopener">Encomendar</a>
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Sou%20lojista%20e%20quero%20pre%C3%A7o%20de%20atacado%20do%20ALG-DEC-03" target="_blank" rel="noopener">Sou lojista</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media"><span class="soon-badge">Em breve na loja</span><img class="shot" src="img/porta-canetas-pinca.jpg" alt="Porta-canetas pinça de freio" style="--ar:1/1;object-position:50% 50%" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-tag"><span>ALG-FUN-01</span><span>Funcional</span></div>
+            <h3>Porta-canetas pinça de freio</h3>
+            <p>Pinça e disco de freio em escala, que viram organizador de mesa.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1%21%20Quero%20encomendar%20o%20ALG-FUN-01%20da%20Apex%20Lab%20Garage." target="_blank" rel="noopener">Encomendar</a>
+              <a class="btn btn-ghost btn-sm" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Sou%20lojista%20e%20quero%20pre%C3%A7o%20de%20atacado%20do%20ALG-FUN-01" target="_blank" rel="noopener">Sou lojista</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SOB DEMANDA -->
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <p class="eyebrow" style="color:var(--ink-muted)">Projeto sob medida</p>
+        <h2>Tem uma ideia?<br><span>A gente tira do papel.</span></h2>
+        <p>Placa com o seu nome, peça para o seu simulador, réplica, suporte específico: conte o que você imagina e receba um orçamento.</p>
+      </div>
+      <div class="cta-box">
+        <span class="mono">WHATSAPP · (41) 99541-4017</span>
+        <a class="btn btn-primary" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20para%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener">Enviar minha ideia</a>
+        <span class="mono">Aceitamos referências, fotos, desenhos e arquivos OBJ, 3MF e STL.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO / SHOWROOM -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contato</p>
+        <h2>Fale com a <span class="accent">fábrica</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>WhatsApp</h3>
+          <p>Pedidos sob medida, dúvidas e atendimento a lojistas.</p>
+          <a class="btn btn-primary" href="https://wa.me/5541995414017" target="_blank" rel="noopener">(41) 99541-4017</a>
+        </div>
+        <div class="contact-card">
+          <h3>Showroom</h3>
+          <p>Conheça as peças e a fábrica pessoalmente. Visitas somente com agendamento.</p>
+          <a class="btn btn-ghost" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20ao%20showroom%20da%20Apex%20Lab%20Garage." target="_blank" rel="noopener">Agendar visita</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <span>APEX LAB·GARAGE · UMA FRENTE DA SOYUZ ENGENHARIA</span>
+    <span>FÁBRICA SOB DEMANDA PARA AUTOMOBILISMO</span>
+  </div>
+</footer>
+
+<a class="btn btn-primary wa-float" href="https://wa.me/5541995414017?text=Ol%C3%A1!%20Tenho%20uma%20ideia%20de%20projeto%20para%20a%20Apex%20Lab%20Garage%3A%20" target="_blank" rel="noopener" aria-label="Peça seu projeto pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
+  <span>Peça seu projeto</span>
+</a>
+
+<script>
+// Botões "Comprar" sem link ainda: avisa em vez de pular para o topo
+document.querySelectorAll('a[aria-disabled="true"]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();a.textContent='Em breve';});
+});
+
+// Seletor de processos
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.proc-tab'));
+  function ativar(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ativar(t);});
+    t.addEventListener('keydown',function(e){var k=e.key;var n=null;
+      if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();ativar(n);n.focus();}});
+  });
+})();
+
+// Alternar Peca / Maquina em cada processo
+(function(){
+  document.querySelectorAll('.proc-media').forEach(function(box){
+    var btns=box.querySelectorAll('.vs-btn');
+    btns.forEach(function(b){b.addEventListener('click',function(){
+      var v=b.getAttribute('data-view');
+      btns.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+      box.querySelectorAll('.view').forEach(function(el){el.hidden=!el.classList.contains('view-'+v);});
+    });});
+  });
+})();
+
+// Portfolio: miniaturas trocam a foto principal
+(function(){
+  document.querySelectorAll('.pf-card').forEach(function(card){
+    var main=card.querySelector('.pf-main'); var th=card.querySelectorAll('.pf-thumb');
+    th.forEach(function(b){b.addEventListener('click',function(){
+      main.src=b.querySelector('img').src; main.alt=b.getAttribute('data-alt');
+      th.forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+    });});
+  });
+})();
+</script>
+</body>
+</html>
